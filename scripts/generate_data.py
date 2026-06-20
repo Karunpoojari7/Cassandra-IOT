@@ -395,7 +395,7 @@ if __name__ == '__main__':
     c_session = setup_cassandra()
     m_db = setup_mongodb()
     
-    if not c_session and not m_db:
+    if c_session is None and m_db is None:
         print("WARNING: Neither database is running. Data will only be generated in memory.")
         
     generate_data(c_session, m_db)
