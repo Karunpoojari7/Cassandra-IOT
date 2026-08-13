@@ -38,3 +38,15 @@ def get_readings_by_location(location: str, limit: int = 100):
         (location, limit)
     )
     return [ReadingResponse(**row._asdict()) for row in rows]
+
+@router.get("/sensor/{sensor_id}", response_model=List[ReadingResponse])
+def get_readings_by_sensor(sensor_id: str, limit: int = 50):
+    session = db.get_cassandra()
+    if not session:
+        raise HTTPException(status_code=503, detail="Database connection not available")
+
+    rows = session.execute(
+        "SELECT * FROM sensor_readings WHERE sensor_id=%s LIMIT %s",
+        (sensor_id, limit)
+    )
+    return [ReadingResponse(**row._asdict()) for row in rows]

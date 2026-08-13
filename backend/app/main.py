@@ -20,6 +20,7 @@ def startup_event():
 app.include_router(sensors.router)
 app.include_router(readings.router)
 app.include_router(analytics.router)
+app.include_router(analytics.analytics_router)
 app.include_router(benchmark.router)
 app.include_router(alerts.router)
 app.include_router(consistency.router)

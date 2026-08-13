@@ -35,9 +35,13 @@ class Database:
             self.mongo_db = None
 
     def get_cassandra(self):
+        if self.cassandra_session is None:
+            self.connect()
         return self.cassandra_session
 
     def get_mongo(self):
+        if self.mongo_db is None:
+            self.connect()
         return self.mongo_db
 
 db = Database()
